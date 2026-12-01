@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CV Vankevin Roeun</title>
+<!-- Source du CV : modifier ce fichier puis régénérer cv-vankevin-roeun.pdf (impression A4, sans marges). -->
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #13304d;
+    --teal: #6fd3d8;
+    --teal-ink: #1f8a8f;
+    --side: #eef2f6;
+    --ink: #1c2733;
+    --muted: #4d5966;
+    --line: #dde3ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 9.6pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+
+  header { background: var(--navy); color: #fff; padding: 11mm 13mm 8mm; }
+  header h1 { font-size: 27pt; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+  header h1 span { color: var(--teal); }
+  header .role { font-size: 12pt; font-weight: 600; margin-top: 2mm; opacity: .95; }
+  header .search { border-top: 1px solid rgba(255,255,255,.25); margin-top: 5mm; padding-top: 4mm; font-size: 10.5pt; }
+  header .search b { font-weight: 700; color: #fff; }
+  header .search .hl { color: var(--teal); font-weight: 700; }
+
+  .body { display: grid; grid-template-columns: 61mm 1fr; }
+  aside { background: var(--side); padding: 9mm 7mm 8mm 9mm; }
+  main { padding: 9mm 13mm 8mm 9mm; }
+
+  aside h2 { font-size: 9.5pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--navy); font-weight: 700; margin: 0 0 3mm; }
+  aside section + section { margin-top: 7mm; }
+  .contact li { list-style: none; display: grid; grid-template-columns: 5mm 1fr; align-items: start; margin-bottom: 2mm; font-size: 8.8pt; }
+  .contact .nw { white-space: nowrap; }
+  .contact svg { width: 3.4mm; height: 3.4mm; margin-top: .6mm; stroke: var(--teal-ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact a { color: inherit; text-decoration: none; }
+  .edu { margin-bottom: 4mm; }
+  .edu .when { color: var(--teal-ink); font-weight: 600; font-size: 8.4pt; }
+  .edu .what { font-weight: 700; color: var(--navy); font-size: 9.6pt; }
+  .edu .where { color: var(--muted); font-size: 8.6pt; line-height: 1.4; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chips span { border: 1px solid #c5ced8; background: #fff; border-radius: 99px; padding: .8mm 3mm; font-size: 8.4pt; font-weight: 600; color: var(--navy); }
+
+  main h2 { font-size: 13.5pt; color: var(--navy); font-weight: 700; margin-bottom: 2.5mm; }
+  main h2::after { content: ""; display: block; width: 9mm; height: 2px; background: var(--teal-ink); margin-top: 2mm; }
+  main section + section { margin-top: 6mm; }
+  .profil p + p { margin-top: 1mm; }
+  b, strong { font-weight: 700; color: var(--navy); }
+
+  .skills { width: 100%; border-collapse: collapse; }
+  .skills th { text-align: left; vertical-align: top; width: 30mm; font-size: 8.4pt; letter-spacing: 1px; text-transform: uppercase; color: var(--teal-ink); padding: 1.8mm 0; font-weight: 700; }
+  .skills td { padding: 1.8mm 0; }
+  .skills tr + tr th, .skills tr + tr td { border-top: 1px solid var(--line); }
+
+  .xp + .xp { margin-top: 4mm; }
+  .xp .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .xp .title { font-weight: 700; color: var(--navy); font-size: 10.2pt; }
+  .xp .title span { color: var(--teal-ink); }
+  .xp .date { font-weight: 600; font-size: 8.6pt; white-space: nowrap; }
+  .xp .meta { color: var(--muted); font-size: 8.4pt; margin: .3mm 0 1.2mm; }
+  .xp ul { padding-left: 4.5mm; }
+  .xp li { margin-bottom: .6mm; }
+  .projects li { margin-bottom: 1.4mm; }
+  .projects .tag { color: var(--muted); font-size: 8.4pt; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Vankevin <span>Roeun</span></h1>
+    <div class="role">Étudiant en 2e année de BTS SIO – option SISR</div>
+    <div class="search">Recherche un <b>stage de 6 semaines</b> en <b>administration réseau</b> · <span class="hl">du 4 janvier au 12 février 2027</span></div>
+  </header>
+
+  <div class="body">
+    <aside>
+      <section>
+        <h2>Contact</h2>
+        <ul class="contact">
+          <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>49 avenue Delambre<br>77500 Chelles</span></li>
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:rv.vankevin@gmail.com">rv.vankevin@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>06 52 66 73 25</span></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://vankevin-roeun.github.io/portfolio/"><span class="nw">vankevin-roeun.github.io/</span><wbr><span class="nw">portfolio</span></a></li>
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/vankevin-roeun"><span class="nw">linkedin.com/in/</span><wbr><span class="nw">vankevin-roeun</span></a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Formation</h2>
+        <div class="edu">
+          <div class="when">2025 – 2027 · en cours</div>
+          <div class="what">BTS SIO – option SISR</div>
+          <div class="where">Services Informatiques aux Organisations<br>Lycée Louis Armand, Nogent-sur-Marne</div>
+        </div>
+        <div class="edu">
+          <div class="when">Sept. 2024 – janv. 2025</div>
+          <div class="what">BUT GEII</div>
+          <div class="where">Génie Électrique et Informatique Industrielle<br>Université Sorbonne Paris Nord, Villetaneuse</div>
+        </div>
+        <div class="edu">
+          <div class="when">2022 – 2024</div>
+          <div class="what">Bac technologique STI2D</div>
+          <div class="where">Lycée Gaston Bachelard, Chelles</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Langues</h2>
+        <p><b>Anglais</b> : niveau B1 (intermédiaire)</p>
+      </section>
+
+      <section>
+        <h2>Qualités</h2>
+        <div class="chips"><span>Rigoureux</span><span>Autonome</span><span>Esprit d'équipe</span></div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="profil">
+        <h2>Profil</h2>
+        <p>Étudiant en <b>BTS SIO option SISR</b>, passionné par les infrastructures réseau. Première expérience en entreprise chez <b>Atos/Eviden</b> sur la conteneurisation, le reverse proxy et la supervision.</p>
+        <p>Je souhaite mettre en pratique mes compétences en <b>VLAN, routage, Active Directory et pare-feu</b> lors d'un stage de 6 semaines, <b>du 4 janvier au 12 février 2027</b>.</p>
+      </section>
+
+      <section>
+        <h2>Compétences techniques</h2>
+        <table class="skills">
+          <tr><th>Réseau</th><td>Adressage IP, <b>VLAN</b>, configuration de <b>switchs et routeurs</b>, DNS, diagnostic réseau (ping, tracert, ipconfig, nslookup)</td></tr>
+          <tr><th>Systèmes</th><td><b>Windows Server</b> (Active Directory, DNS, DHCP), <b>Linux</b> (commandes, services), installation et configuration de postes Windows</td></tr>
+          <tr><th>Sécurité</th><td>Pare-feu <b>Stormshield</b>, reverse proxy <b>Nginx</b></td></tr>
+          <tr><th>Conteneurs</th><td><b>Docker</b>, <b>Docker Compose</b>, gestion des volumes et des réseaux de conteneurs</td></tr>
+          <tr><th>Supervision</th><td><b>Zabbix</b></td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Expérience</h2>
+        <div class="xp">
+          <div class="top"><div class="title">Stagiaire infrastructure · <span>Atos/Eviden</span></div><div class="date">Juin – juil. 2026</div></div>
+          <div class="meta">Bezons (95) · 4 semaines</div>
+          <ul>
+            <li>Mise en place d'un <b>reverse proxy Nginx</b> devant des services web internes</li>
+            <li>Déploiement de services conteneurisés avec <b>Docker Compose</b> (volumes, réseaux)</li>
+            <li>Supervision des serveurs et des services avec <b>Zabbix</b></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projets en TP · BTS SIO</h2>
+        <div class="xp projects">
+          <ul>
+            <li><b>Domaine Active Directory</b> : installation de Windows Server, utilisateurs et groupes, services DNS et DHCP <span class="tag">· Windows Server, AD</span></li>
+            <li><b>Réseau segmenté en VLAN</b> : plan d'adressage IP, configuration des switchs et routeurs, tests de connectivité <span class="tag">· Switchs, VLAN, routage</span></li>
+            <li><b>Filtrage avec un pare-feu Stormshield</b> : règles de filtrage pour contrôler les flux entre les réseaux <span class="tag">· Stormshield</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>
