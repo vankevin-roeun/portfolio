@@ -7,8 +7,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1117'/%3E%3Cpath d='M8 8l8 17 8-17' fill='none' stroke='%23c8a565' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="nav" id="top">
@@ -33,32 +35,29 @@
   <section class="block first" id="experiences">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <div class="eyebrow">Parcours professionnel</div>
-          <h1>Mes <em>expériences</em></h1>
-        </div>
+        <h1>Mes <em>expériences</em></h1>
       </div>
       <div class="timeline">
         <article class="step">
-          <time>Janv. — Févr. 2027</time>
+          <time>Janv. à févr. 2027</time>
           <div>
             <h3>Stage en administration réseau <span class="status wip">Recherche</span></h3>
-            <p class="where">6 semaines · du 4 janvier au 12 février 2027</p>
+            <p class="where">6 semaines, du 4 janvier au 12 février 2027</p>
             <p>Je cherche une entreprise pour mettre en pratique mes compétences en VLAN, routage, Active Directory et pare-feu.</p>
           </div>
         </article>
         <article class="step">
-          <time>Juin — Juil. 2026</time>
+          <time>Juin à juil. 2026</time>
           <div>
-            <h3>Stagiaire infrastructure · Atos/Eviden</h3>
-            <p class="where">Bezons (95) · 4 semaines</p>
-            <p>Atos fait de l'infogérance : l'entreprise héberge et gère l'infrastructure de ses clients (serveurs, stockage, bases de données).</p>
+            <h3>Stagiaire infrastructure, Atos/Eviden</h3>
+            <p class="where">Bezons (95), 4 semaines</p>
+            <p>Atos héberge et gère les serveurs de ses clients.</p>
             <ul>
-              <li>Supervision de 3 VM avec Zabbix : chiffrement PSK, alertes par mail</li>
-              <li>Scan de vulnérabilités avec Nessus</li>
-              <li>Installation de Pi-hole, Nextcloud et du VPN Netbird</li>
-              <li>Déploiement de services Docker Compose derrière un reverse proxy Nginx</li>
-              <li>Découverte de Kubernetes, de la chaîne GitLab / Jenkins, des tickets ServiceNow et d'une migration VMware vers Nutanix</li>
+              <li><a href="projets.html#zabbix">Supervision de 3 VM avec Zabbix</a> (chiffrement PSK, alertes par mail)</li>
+              <li><a href="projets.html#nessus">Scan de vulnérabilités avec Nessus</a></li>
+              <li>Installation de <a href="projets.html#pi-hole">Pi-hole</a>, de <a href="projets.html#nextcloud">Nextcloud</a> et du VPN <a href="projets.html#netbird">Netbird</a></li>
+              <li>Déploiement de services <a href="projets.html#docker">Docker Compose</a> derrière un reverse proxy <a href="projets.html#nginx">Nginx</a></li>
+              <li><a href="projets.html#environnement">Découverte</a> de Kubernetes, GitLab, Jenkins, ServiceNow et d'une migration de VMware vers Nutanix</li>
             </ul>
           </div>
         </article>
@@ -69,11 +68,11 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
-    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+    <span>Vankevin Roeun, BTS SIO option SISR</span>
+    <span>Lycée Louis Armand, Nogent-sur-Marne</span>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

@@ -32,3 +32,15 @@
     });
   }
 })();
+
+// Ouvre le projet visé par le lien (ex. projets.html#pi-hole)
+(function () {
+  function ouvrir() {
+    var id = location.hash.slice(1);
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ behavior: 'instant' }); }
+  }
+  ouvrir();
+  window.addEventListener('load', ouvrir);
+  window.addEventListener('hashchange', ouvrir);
+})();

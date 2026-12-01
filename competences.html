@@ -7,8 +7,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1117'/%3E%3Cpath d='M8 8l8 17 8-17' fill='none' stroke='%23c8a565' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="nav" id="top">
@@ -33,68 +35,46 @@
   <section class="block first" id="competences">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <div class="eyebrow">Référentiel BTS SIO</div>
-          <h1>Mes <em>compétences</em></h1>
-        </div>
-        <p>Les compétences techniques acquises en cours, en TP et pendant mon stage chez Atos/Eviden.</p>
+        <h1>Mes <em>compétences</em></h1>
       </div>
-      <dl class="stack stack-first">
-        <dt>Réseau</dt>
-        <dd><span class="chip">Adressage IP</span><span class="chip">VLAN</span><span class="chip">Switchs</span><span class="chip">Routeurs</span><span class="chip">NAT</span><span class="chip">Diagnostic réseau (ping, tracert, ipconfig, nslookup)</span></dd>
-        <dt>Systèmes</dt>
-        <dd><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">GPO</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">Linux</span></dd>
-        <dt>Sécurité</dt>
-        <dd><span class="chip">Pare-feu Stormshield</span><span class="chip">Nessus</span><span class="chip">Wireshark</span><span class="chip">Certificats SSL/TLS</span></dd>
-        <dt>Virtualisation</dt>
-        <dd><span class="chip">Proxmox VE</span></dd>
-        <dt>Services</dt>
-        <dd><span class="chip">Docker Compose</span><span class="chip">Reverse proxy Nginx</span><span class="chip">Nextcloud</span><span class="chip">VPN Netbird</span></dd>
-        <dt>Supervision</dt>
-        <dd><span class="chip">Zabbix</span></dd>
-        <dt>Vu en stage</dt>
-        <dd><span class="chip">Kubernetes</span><span class="chip">GitLab</span><span class="chip">Jenkins</span><span class="chip">ServiceNow</span><span class="chip">VMware</span><span class="chip">Nutanix</span></dd>
+      <dl class="stack">
+        <div><dt>Réseau</dt><dd>Adressage IP, VLAN, switchs et routeurs, NAT<br>Diagnostic : ping, tracert, ipconfig, nslookup</dd></div>
+        <div><dt>Systèmes</dt><dd>Windows Server : Active Directory, GPO, DNS, DHCP<br>Linux</dd></div>
+        <div><dt>Sécurité</dt><dd>Pare-feu Stormshield, Nessus, Wireshark, certificats SSL/TLS</dd></div>
+        <div><dt>Virtualisation</dt><dd>Proxmox VE</dd></div>
+        <div><dt>Services</dt><dd>Docker Compose, reverse proxy Nginx, Nextcloud, VPN Netbird</dd></div>
+        <div><dt>Supervision</dt><dd>Zabbix</dd></div>
+        <div><dt>Vu en stage</dt><dd>Kubernetes, GitLab, Jenkins, ServiceNow, VMware, Nutanix</dd></div>
       </dl>
 
+      <h2 class="sub">Par bloc du BTS</h2>
       <div class="blocs">
         <article class="bloc">
-          <span class="code">BLOC 1</span>
+          <p class="code">Bloc 1</p>
           <h3>Support et mise à disposition de services informatiques</h3>
           <ul>
             <li>Installer et configurer des postes Windows</li>
-            <li>Gérer les droits sur les partages avec le modèle AGDLP</li>
-            <li>Répondre aux incidents et aux demandes d'assistance</li>
-            <li>Travailler en mode projet</li>
-            <li>Mettre à disposition un service informatique</li>
+            <li>Gérer les droits sur les partages (AGDLP)</li>
+            <li>Déployer des services avec Docker Compose</li>
           </ul>
         </article>
         <article class="bloc">
-          <span class="code">BLOC 2 · SISR</span>
+          <p class="code">Bloc 2, SISR</p>
           <h3>Administration des systèmes et des réseaux</h3>
           <ul>
             <li>Configurer switchs, routeurs et VLAN</li>
-            <li>Administrer Windows Server : Active Directory, DNS, DHCP</li>
-            <li>Organiser l'annuaire en unités d'organisation et déployer des GPO</li>
+            <li>Administrer Active Directory et ses GPO</li>
             <li>Monter un hyperviseur Proxmox VE</li>
-            <li>Configurer le NAT et le routage d'un pare-feu</li>
-            <li>Gérer des services Linux</li>
-            <li>Déployer des services conteneurisés avec Docker</li>
-            <li>Superviser des serveurs avec Zabbix et recevoir des alertes</li>
-            <li>Mettre en place un VPN avec Netbird</li>
+            <li>Superviser des serveurs avec Zabbix</li>
           </ul>
         </article>
         <article class="bloc">
-          <span class="code">BLOC 3</span>
+          <p class="code">Bloc 3</p>
           <h3>Cybersécurité des services informatiques</h3>
           <ul>
-            <li>Protéger les services web derrière un reverse proxy Nginx</li>
-            <li>Repérer les failles avec un scan Nessus</li>
-            <li>Isoler des serveurs dans une DMZ derrière un pare-feu Stormshield</li>
-            <li>Filtrer les flux et régler la prévention d'intrusion (IPS) sur un pare-feu Stormshield</li>
-            <li>Déchiffrer et filtrer le trafic HTTPS avec un pare-feu Stormshield</li>
-            <li>Analyser une attaque Man-in-the-Middle avec Wireshark et s'en protéger</li>
-            <li>Chiffrer les échanges de supervision avec une clé PSK</li>
-            <li>Comprendre le rôle des certificats SSL/TLS</li>
+            <li>Filtrer et inspecter le trafic (Stormshield)</li>
+            <li>Chercher des failles avec Nessus</li>
+            <li>Analyser une attaque avec Wireshark</li>
           </ul>
         </article>
       </div>
@@ -104,11 +84,11 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
-    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+    <span>Vankevin Roeun, BTS SIO option SISR</span>
+    <span>Lycée Louis Armand, Nogent-sur-Marne</span>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

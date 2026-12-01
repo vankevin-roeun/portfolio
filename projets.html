@@ -7,8 +7,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1117'/%3E%3Cpath d='M8 8l8 17 8-17' fill='none' stroke='%23c8a565' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="nav" id="top">
@@ -33,97 +35,119 @@
   <section class="block first" id="projets">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <div class="eyebrow">Réalisations professionnelles</div>
-          <h1>Mes <em>projets</em></h1>
-        </div>
+        <h1>Mes <em>projets</em></h1>
       </div>
-      <div class="projects">
-        <article class="project">
-          <span class="kind">Stage · Atos/Eviden</span>
-          <div><h3>Supervision de 3 machines virtuelles avec Zabbix</h3></div>
-          <div>
-            <p>Supervision d'un serveur web, d'un serveur de base de données et d'un poste admin. Échanges entre les agents et le serveur Zabbix chiffrés avec une clé partagée (PSK), et alertes envoyées par mail en cas de problème.</p>
-            <div class="tags"><span class="chip">Zabbix</span><span class="chip">PSK</span><span class="chip">Alertes mail</span><span class="chip">Linux</span></div>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">Stage · Atos/Eviden</span>
-          <div><h3>Scan de vulnérabilités avec Nessus</h3></div>
-          <div>
-            <p>Scan du réseau avec Nessus pour repérer les failles sur les machines, puis lecture des CVE trouvées pour savoir lesquelles corriger en premier.</p>
-            <div class="tags"><span class="chip">Nessus</span><span class="chip">CVE</span><span class="chip">Sécurité</span></div>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">Stage · Atos/Eviden</span>
-          <div><h3>Pi-hole, Nextcloud et VPN Netbird</h3></div>
-          <div>
-            <p>Installation de Pi-hole pour filtrer les publicités et les sites malveillants au niveau DNS, de Nextcloud pour partager des fichiers, et de Netbird pour accéder aux machines à distance par VPN.</p>
-            <div class="tags"><span class="chip">Pi-hole</span><span class="chip">Nextcloud</span><span class="chip">Netbird</span><span class="chip">DNS</span></div>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">Stage · Atos/Eviden</span>
-          <div><h3>Services Docker derrière un reverse proxy Nginx</h3></div>
-          <div>
-            <p>Déploiement de services avec Docker Compose (volumes pour garder les données, réseaux pour isoler les conteneurs) et publication derrière un reverse proxy Nginx.</p>
-            <div class="tags"><span class="chip">Docker Compose</span><span class="chip">Nginx</span><span class="chip">Linux</span></div>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">TP · BTS SIO</span>
-          <div><h3><a class="proj-link" href="projet-proxmox.html">Infrastructure de virtualisation Proxmox VE</a> <span class="status wip">En cours</span></h3></div>
-          <div>
-            <p>Préparation d'un serveur Dell PowerEdge pour héberger les machines des étudiants SLAM : maquette virtuelle, RAID 10, DMZ derrière un pare-feu Stormshield, connexion à l'Active Directory et accès à distance.</p>
-            <div class="tags"><span class="chip">Proxmox VE</span><span class="chip">RAID 10</span><span class="chip">Stormshield</span><span class="chip">DMZ</span><span class="chip">Tailscale</span></div>
-            <a class="more" href="projet-proxmox.html">Voir le détail →</a>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">TP · BTS SIO</span>
-          <div><h3><a class="proj-link" href="projet-active-directory.html">Active Directory, partages et droits</a></h3></div>
-          <div>
-            <p>Domaine d'une entreprise fictive : comptes et profils itinérants, droits sur les dossiers partagés selon le modèle AGDLP et lecteur réseau monté par script de connexion. Validé à 46/46.</p>
-            <div class="tags"><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">AGDLP</span><span class="chip">NTFS</span></div>
-            <a class="more" href="projet-active-directory.html">Voir le détail →</a>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">TP · BTS SIO</span>
-          <div><h3><a class="proj-link" href="projet-gpo.html">Stratégies de groupe et unités d'organisation</a></h3></div>
-          <div>
-            <p>Organisation de l'annuaire en unités d'organisation, puis GPO pour sécuriser les postes (clés USB, panneau de configuration), les configurer (extinction à 19 h, BGInfo) et imposer l'environnement coworking.</p>
-            <div class="tags"><span class="chip">GPO</span><span class="chip">OU</span><span class="chip">Windows Server</span><span class="chip">Microsoft Edge</span></div>
-            <a class="more" href="projet-gpo.html">Voir le détail →</a>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">TP · BTS SIO</span>
-          <div><h3><a class="proj-link" href="projet-stormshield.html">Pare-feu Stormshield SNS</a></h3></div>
-          <div>
-            <p>Six labs sur le pare-feu d'une agence : mise en service, filtrage, NAT, routage avec redondance des accès Internet, prévention d'intrusion (IPS), puis inspection du HTTPS et filtrage d'URL.</p>
-            <div class="tags"><span class="chip">Stormshield SNS</span><span class="chip">NAT</span><span class="chip">IPS</span><span class="chip">Inspection SSL</span><span class="chip">Filtrage d'URL</span></div>
-            <a class="more" href="projet-stormshield.html">Voir le détail →</a>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">TP · BTS SIO</span>
-          <div><h3><a class="proj-link" href="projet-mitm-https.html">Attaque Man-in-the-Middle et passage en HTTPS</a></h3></div>
-          <div>
-            <p>Interception d'un mot de passe envoyé en HTTP grâce à un ARP spoofing depuis Kali Linux, puis activation du HTTPS sur le serveur Apache pour voir ce que le chiffrement protège, et ce qu'il ne protège pas.</p>
-            <div class="tags"><span class="chip">Kali Linux</span><span class="chip">Wireshark</span><span class="chip">ARP spoofing</span><span class="chip">Apache</span><span class="chip">TLS</span></div>
-            <a class="more" href="projet-mitm-https.html">Voir le détail →</a>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">TP · BTS SIO</span>
-          <div><h3>Réseau segmenté en VLAN</h3></div>
-          <div>
-            <p>Plan d'adressage IP, configuration des switchs et des routeurs, création des VLAN et tests de connectivité.</p>
-            <div class="tags"><span class="chip">VLAN</span><span class="chip">Switchs</span><span class="chip">Routage</span></div>
-          </div>
-        </article>
+      <div class="pgrid">
+        <section class="pcol">
+          <h2>Stage Atos/Eviden</h2>
+          <details class="pitem" id="zabbix">
+            <summary><span>Supervision avec Zabbix</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Serveur web, serveur de base de données et poste admin</p>
+              <p>Échanges chiffrés par clé partagée (PSK)</p>
+              <p>Alertes par mail</p>
+            </div>
+          </details>
+          <details class="pitem" id="nessus">
+            <summary><span>Scan de vulnérabilités avec Nessus</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Recherche de failles sur le réseau</p>
+              <p>Lecture des CVE à corriger en premier</p>
+            </div>
+          </details>
+          <details class="pitem" id="pi-hole">
+            <summary><span>Installation de Pi-hole</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Filtrage DNS des publicités et des sites malveillants</p>
+            </div>
+          </details>
+          <details class="pitem" id="nextcloud">
+            <summary><span>Installation de Nextcloud</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Partage de fichiers</p>
+            </div>
+          </details>
+          <details class="pitem" id="netbird">
+            <summary><span>Installation du VPN Netbird</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Accès à distance aux machines</p>
+            </div>
+          </details>
+          <details class="pitem" id="nginx">
+            <summary><span>Reverse proxy Nginx</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Point d'entrée unique devant les services web</p>
+            </div>
+          </details>
+          <details class="pitem" id="docker">
+            <summary><span>Déploiement avec Docker Compose</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Services en conteneurs, avec volumes et réseaux</p>
+            </div>
+          </details>
+          <details class="pitem" id="environnement">
+            <summary><span>Découvert en stage</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Kubernetes, GitLab et Jenkins</p>
+              <p>Tickets ServiceNow</p>
+              <p>Migration de VMware vers Nutanix</p>
+            </div>
+          </details>
+        </section>
+        <section class="pcol">
+          <h2>TP au lycée</h2>
+          <details class="pitem" id="proxmox">
+            <summary><span>Virtualisation Proxmox VE <span class="status wip">En cours</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Serveur pour les machines des étudiants SLAM</p>
+              <p>RAID 10 et modèles de VM</p>
+              <p>DMZ derrière un pare-feu Stormshield</p>
+              <a class="plink" href="projet-proxmox.html">Voir les étapes</a>
+            </div>
+          </details>
+          <details class="pitem" id="active-directory">
+            <summary><span>Active Directory, partages et droits</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Comptes et profils itinérants</p>
+              <p>Droits selon le modèle AGDLP</p>
+              <p>Validé à 46/46</p>
+              <a class="plink" href="projet-active-directory.html">Voir les étapes</a>
+            </div>
+          </details>
+          <details class="pitem" id="gpo">
+            <summary><span>GPO et unités d'organisation</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Clés USB et panneau de configuration bloqués</p>
+              <p>Extinction des postes à 19 h</p>
+              <p>Bureau coworking imposé</p>
+              <a class="plink" href="projet-gpo.html">Voir les étapes</a>
+            </div>
+          </details>
+          <details class="pitem" id="stormshield">
+            <summary><span>Pare-feu Stormshield</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Filtrage, NAT et routage</p>
+              <p>Prévention d'intrusion (IPS)</p>
+              <p>Inspection HTTPS et filtrage d'URL</p>
+              <a class="plink" href="projet-stormshield.html">Voir les étapes</a>
+            </div>
+          </details>
+          <details class="pitem" id="mitm">
+            <summary><span>Attaque Man-in-the-Middle et HTTPS</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Mot de passe lu en HTTP avec Wireshark</p>
+              <p>Même test après le passage en HTTPS</p>
+              <a class="plink" href="projet-mitm-https.html">Voir les étapes</a>
+            </div>
+          </details>
+          <details class="pitem" id="vlan">
+            <summary><span>Réseau segmenté en VLAN</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="pbody">
+              <p>Plan d'adressage IP</p>
+              <p>Configuration des switchs et des routeurs</p>
+            </div>
+          </details>
+        </section>
       </div>
     </div>
   </section>
@@ -131,11 +155,11 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
-    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+    <span>Vankevin Roeun, BTS SIO option SISR</span>
+    <span>Lycée Louis Armand, Nogent-sur-Marne</span>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

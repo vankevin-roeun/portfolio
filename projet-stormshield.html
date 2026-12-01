@@ -7,8 +7,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1117'/%3E%3Cpath d='M8 8l8 17 8-17' fill='none' stroke='%23c8a565' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="nav" id="top">
@@ -33,10 +35,9 @@
   <section class="block first" id="projet-stormshield">
     <div class="wrap detail">
       <a class="back" href="projets.html">← Tous les projets</a>
-      <div class="eyebrow">TP · BTS SIO · Cybersécurité</div>
+      <p class="kicker">TP, cybersécurité</p>
       <h1 class="detail-title">Pare-feu <em>Stormshield</em> SNS</h1>
-      <p class="detail-lead">Six labs pour configurer de A à Z le pare-feu d'une agence (<code>FW_AgenceU</code>) : mise en service, filtrage, NAT, routage, prévention d'intrusion, puis inspection du trafic HTTPS et filtrage d'URL.</p>
-      <div class="tags"><span class="chip">Stormshield SNS</span><span class="chip">Filtrage</span><span class="chip">NAT</span><span class="chip">Routage</span><span class="chip">IPS</span><span class="chip">Inspection SSL</span><span class="chip">Filtrage d'URL</span></div>
+      <p class="detail-lead">Six labs sur le pare-feu d'une agence (<code>FW_AgenceU</code>).</p>
 
       <h2 class="detail-h2">Les six labs</h2>
       <ol class="steps">
@@ -67,14 +68,6 @@
         </li>
       </ol>
 
-      <h2 class="detail-h2">Ce que j'en retiens</h2>
-      <ul class="takeaways">
-        <li>Un pare-feu bien réglé bloque tout par défaut : on autorise seulement ce qui est nécessaire.</li>
-        <li>Sans déchiffrement, le pare-feu voit seulement le nom du site, pas la page demandée ni son contenu.</li>
-        <li>L'inspection SSL fonctionne comme une attaque Man-in-the-Middle, mais maîtrisée : c'est pour ça que les postes doivent faire confiance au certificat du pare-feu.</li>
-        <li>Certains sites, comme les banques, doivent rester exclus du déchiffrement pour respecter la vie privée.</li>
-      </ul>
-
       <a class="back back-bottom" href="projets.html">← Retour aux projets</a>
     </div>
   </section>
@@ -82,11 +75,11 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
-    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+    <span>Vankevin Roeun, BTS SIO option SISR</span>
+    <span>Lycée Louis Armand, Nogent-sur-Marne</span>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

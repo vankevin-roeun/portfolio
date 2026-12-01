@@ -7,8 +7,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1117'/%3E%3Cpath d='M8 8l8 17 8-17' fill='none' stroke='%23c8a565' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="nav" id="top">
@@ -33,10 +35,9 @@
   <section class="block first" id="projet-mitm">
     <div class="wrap detail">
       <a class="back" href="projets.html">← Tous les projets</a>
-      <div class="eyebrow">TP · BTS SIO · Cybersécurité</div>
-      <h1 class="detail-title">Attaque <em>Man-in-the-Middle</em> et passage en HTTPS</h1>
-      <p class="detail-lead">Montrer qu'un attaquant sur le réseau local peut lire un mot de passe envoyé en HTTP, puis vérifier ce que le HTTPS protège et ce qu'il ne protège pas.</p>
-      <div class="tags"><span class="chip">Kali Linux</span><span class="chip">arpspoof</span><span class="chip">Wireshark</span><span class="chip">Apache</span><span class="chip">SSL/TLS</span><span class="chip">Metasploitable</span></div>
+      <p class="kicker">TP, cybersécurité</p>
+      <h1 class="detail-title">Attaque <em class="nb">Man-in-the-Middle</em> et passage en HTTPS</h1>
+      <p class="detail-lead">Lire un mot de passe envoyé en HTTP depuis une machine du même réseau, puis passer le serveur en HTTPS et refaire le test.</p>
 
       <h2 class="detail-h2">Le lab</h2>
       <div class="table-wrap">
@@ -51,16 +52,16 @@
         </table>
       </div>
 
-      <h2 class="detail-h2">Ce que j'ai fait</h2>
+      <h2 class="detail-h2">Étapes</h2>
       <ol class="steps">
         <li>
           <h3>Intercepter le trafic en HTTP</h3>
           <p>Avec <code>arpspoof</code>, Kali se fait passer pour la passerelle auprès du client, et pour le client auprès de la passerelle. Tout le trafic passe alors par Kali.</p>
-          <p>Dans Wireshark, sur le port 80, j'ai suivi le flux TCP de la requête <code>POST</code> de connexion : le <code>username</code> et le <code>password</code> sont lisibles en clair.</p>
+          <p>Dans Wireshark, sur le port 80, le flux TCP de la requête <code>POST</code> de connexion affiche le <code>username</code> et le <code>password</code> en clair.</p>
         </li>
         <li>
           <h3>Passer le serveur en HTTPS</h3>
-          <p>Sur Metasploitable, j'ai activé le module SSL d'Apache (<code>a2enmod ssl</code>), configuré le site sur le port 443 avec le certificat auto-signé par défaut, puis activé ce site (<code>a2ensite default-ssl</code>) et redémarré Apache.</p>
+          <p>Sur Metasploitable : activation du module SSL d'Apache (<code>a2enmod ssl</code>), configuration du site sur le port 443 avec le certificat auto-signé par défaut, activation du site (<code>a2ensite default-ssl</code>) et redémarrage d'Apache.</p>
           <p>Metasploitable est une vieille machine : pour s'y connecter depuis Kali, il a fallu autoriser d'anciens algorithmes (<code>-o HostKeyAlgorithms=ssh-rsa</code> pour SSH, <code>--tlsv1.0 --ciphers DEFAULT@SECLEVEL=0</code> pour curl).</p>
         </li>
         <li>
@@ -69,7 +70,7 @@
         </li>
         <li>
           <h3>Vérifier que le mot de passe est protégé</h3>
-          <p>J'ai refait la capture sur le port 443 pendant une connexion. Les échanges passent en TLSv1 et le flux TCP n'affiche plus que des caractères illisibles : l'attaquant reçoit toujours les paquets, mais il ne peut plus lire le mot de passe.</p>
+          <p>Nouvelle capture sur le port 443 pendant une connexion. Les échanges passent en TLSv1 et le flux TCP n'affiche plus que des caractères illisibles : l'attaquant reçoit toujours les paquets, mais il ne peut plus lire le mot de passe.</p>
         </li>
         <li>
           <h3>Voir les limites du HTTPS</h3>
@@ -78,13 +79,6 @@
         </li>
       </ol>
 
-      <h2 class="detail-h2">Ce que j'en retiens</h2>
-      <ul class="takeaways">
-        <li>Un site en HTTP expose les identifiants à n'importe qui sur le même réseau.</li>
-        <li>Le HTTPS protège le contenu, à condition que le certificat soit valide et délivré par une autorité reconnue.</li>
-        <li>La sécurité se joue aussi au niveau du réseau : il faut protéger les switchs contre l'ARP spoofing.</li>
-      </ul>
-
       <a class="back back-bottom" href="projets.html">← Retour aux projets</a>
     </div>
   </section>
@@ -92,11 +86,11 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
-    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+    <span>Vankevin Roeun, BTS SIO option SISR</span>
+    <span>Lycée Louis Armand, Nogent-sur-Marne</span>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
