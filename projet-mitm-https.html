@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attaque Man-in-the-Middle · Vankevin Roeun</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">Vankevin<span>.</span></a>
+    <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="formation.html">Formation</a></li>
+      <li><a href="projets.html" class="active" aria-current="page">Projets</a></li>
+      <li><a href="experiences.html">Expériences</a></li>
+      <li><a href="veille.html">Veille</a></li>
+      <li class="nav-mobile-only"><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn-outline-sm nav-cta" href="contact.html">Me contacter</a>
+  </div>
+</header>
+
+<main>
+  <section class="block first" id="projet-mitm">
+    <div class="wrap detail">
+      <a class="back" href="projets.html">← Tous les projets</a>
+      <div class="eyebrow">TP · BTS SIO · Cybersécurité</div>
+      <h1 class="detail-title">Attaque <em>Man-in-the-Middle</em> et passage en HTTPS</h1>
+      <p class="detail-lead">Montrer qu'un attaquant sur le réseau local peut lire un mot de passe envoyé en HTTP, puis vérifier ce que le HTTPS protège et ce qu'il ne protège pas.</p>
+      <div class="tags"><span class="chip">Kali Linux</span><span class="chip">arpspoof</span><span class="chip">Wireshark</span><span class="chip">Apache</span><span class="chip">SSL/TLS</span><span class="chip">Metasploitable</span></div>
+
+      <h2 class="detail-h2">Le lab</h2>
+      <div class="table-wrap">
+        <table class="machines">
+          <thead><tr><th>Rôle</th><th>Machine</th><th>Adresse IP</th></tr></thead>
+          <tbody>
+            <tr><td>Victime</td><td>clissh, poste client</td><td>192.168.56.11</td></tr>
+            <tr><td>Passerelle</td><td>Routeur entre le réseau client et le réseau serveur</td><td>192.168.56.254</td></tr>
+            <tr><td>Serveur</td><td>srvm, Metasploitable avec l'application web Mutillidae</td><td>172.16.10.5</td></tr>
+            <tr><td>Attaquant</td><td>Kali Linux avec arpspoof et Wireshark</td><td>réseau client</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="detail-h2">Ce que j'ai fait</h2>
+      <ol class="steps">
+        <li>
+          <h3>Intercepter le trafic en HTTP</h3>
+          <p>Avec <code>arpspoof</code>, Kali se fait passer pour la passerelle auprès du client, et pour le client auprès de la passerelle. Tout le trafic passe alors par Kali.</p>
+          <p>Dans Wireshark, sur le port 80, j'ai suivi le flux TCP de la requête <code>POST</code> de connexion : le <code>username</code> et le <code>password</code> sont lisibles en clair.</p>
+        </li>
+        <li>
+          <h3>Passer le serveur en HTTPS</h3>
+          <p>Sur Metasploitable, j'ai activé le module SSL d'Apache (<code>a2enmod ssl</code>), configuré le site sur le port 443 avec le certificat auto-signé par défaut, puis activé ce site (<code>a2ensite default-ssl</code>) et redémarré Apache.</p>
+          <p>Metasploitable est une vieille machine : pour s'y connecter depuis Kali, il a fallu autoriser d'anciens algorithmes (<code>-o HostKeyAlgorithms=ssh-rsa</code> pour SSH, <code>--tlsv1.0 --ciphers DEFAULT@SECLEVEL=0</code> pour curl).</p>
+        </li>
+        <li>
+          <h3>Comprendre l'alerte de certificat</h3>
+          <p>Le navigateur bloque l'accès pour trois raisons : le nom inscrit sur le certificat (<code>ubuntu804-base.localdomain</code>) ne correspond pas à l'adresse 172.16.10.5, le certificat est expiré depuis le 16/04/2010, et il est auto-signé au lieu d'être délivré par une autorité de certification reconnue.</p>
+        </li>
+        <li>
+          <h3>Vérifier que le mot de passe est protégé</h3>
+          <p>J'ai refait la capture sur le port 443 pendant une connexion. Les échanges passent en TLSv1 et le flux TCP n'affiche plus que des caractères illisibles : l'attaquant reçoit toujours les paquets, mais il ne peut plus lire le mot de passe.</p>
+        </li>
+        <li>
+          <h3>Voir les limites du HTTPS</h3>
+          <p>L'ARP spoofing marche toujours : le HTTPS chiffre le contenu des échanges, mais il n'empêche pas l'attaquant de détourner les paquets sur le réseau local.</p>
+          <p>Pour se protéger, on peut surveiller les caches ARP avec <code>arpwatch</code> pour repérer une adresse MAC qui change, fixer des entrées ARP statiques sur les machines importantes, et activer le DAI (Dynamic ARP Inspection) sur les switchs.</p>
+        </li>
+      </ol>
+
+      <h2 class="detail-h2">Ce que j'en retiens</h2>
+      <ul class="takeaways">
+        <li>Un site en HTTP expose les identifiants à n'importe qui sur le même réseau.</li>
+        <li>Le HTTPS protège le contenu, à condition que le certificat soit valide et délivré par une autorité reconnue.</li>
+        <li>La sécurité se joue aussi au niveau du réseau : il faut protéger les switchs contre l'ARP spoofing.</li>
+      </ul>
+
+      <a class="back back-bottom" href="projets.html">← Retour aux projets</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
+    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pare-feu Stormshield · Vankevin Roeun</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">Vankevin<span>.</span></a>
+    <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="formation.html">Formation</a></li>
+      <li><a href="projets.html" class="active" aria-current="page">Projets</a></li>
+      <li><a href="experiences.html">Expériences</a></li>
+      <li><a href="veille.html">Veille</a></li>
+      <li class="nav-mobile-only"><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn-outline-sm nav-cta" href="contact.html">Me contacter</a>
+  </div>
+</header>
+
+<main>
+  <section class="block first" id="projet-stormshield">
+    <div class="wrap detail">
+      <a class="back" href="projets.html">← Tous les projets</a>
+      <div class="eyebrow">TP · BTS SIO · Cybersécurité</div>
+      <h1 class="detail-title">Pare-feu <em>Stormshield</em> SNS</h1>
+      <p class="detail-lead">Six labs pour configurer de A à Z le pare-feu d'une agence (<code>FW_AgenceU</code>) : mise en service, filtrage, NAT, routage, prévention d'intrusion, puis inspection du trafic HTTPS et filtrage d'URL.</p>
+      <div class="tags"><span class="chip">Stormshield SNS</span><span class="chip">Filtrage</span><span class="chip">NAT</span><span class="chip">Routage</span><span class="chip">IPS</span><span class="chip">Inspection SSL</span><span class="chip">Filtrage d'URL</span></div>
+
+      <h2 class="detail-h2">Les six labs</h2>
+      <ol class="steps">
+        <li>
+          <h3>Mettre en service le pare-feu</h3>
+          <p>Première connexion à l'interface d'administration, réglage du nom, de l'heure (NTP) et du DNS. Configuration des interfaces <code>out</code> (WAN), <code>in</code> (LAN) et DMZ, de la passerelle par défaut, des comptes administrateurs, puis sauvegarde de la configuration.</p>
+        </li>
+        <li>
+          <h3>Créer les objets et filtrer les flux</h3>
+          <p>Création des objets réseau (machines, plages d'adresses, réseaux internes, groupes) et des services. Règles de filtrage qui laissent passer uniquement le nécessaire (DNS, HTTP, HTTPS, ping) : tout le reste est bloqué par défaut. Vérification du trafic dans les journaux.</p>
+        </li>
+        <li>
+          <h3>Configurer le NAT et publier un serveur</h3>
+          <p>NAT dynamique pour que le réseau interne sorte sur Internet derrière l'adresse publique du pare-feu. Redirection de ports pour rendre un serveur de la DMZ accessible depuis l'extérieur, avec la règle de filtrage qui va avec.</p>
+        </li>
+        <li>
+          <h3>Gérer le routage et la redondance des accès Internet</h3>
+          <p>Routes statiques vers des réseaux distants, routage par politique (PBR) pour envoyer certains flux vers une passerelle précise, et basculement automatique sur un second lien Internet si le premier tombe.</p>
+        </li>
+        <li>
+          <h3>Activer la prévention d'intrusion (IPS)</h3>
+          <p>Réglage des profils d'inspection (<code>IPS_00</code>, <code>IPS_01</code>) selon la zone, LAN ou DMZ. Analyse des alarmes dans les journaux de sécurité et traitement des faux positifs en ajustant les signatures, sans couper les applications légitimes.</p>
+        </li>
+        <li>
+          <h3>Inspecter le HTTPS et filtrer les URL</h3>
+          <p>Création d'une autorité de certification interne (<code>CA_Stormshield_Lab</code>) et installation de son certificat racine sur Windows avec <code>certlm.msc</code>, pour que le pare-feu puisse déchiffrer le HTTPS sans alerte.</p>
+          <p>Profil SSL (<code>Lab6_SSL</code>) : tout déchiffrer, sauf les exceptions (<code>proxyssl_bypass</code>), et bloquer certains sites selon le nom de leur certificat. Profil URL (<code>Lab6_URL</code>) : blocage des sites en <code>.kr</code> et d'une liste noire, avec une page de blocage. Les deux profils sont appliqués sur la règle HTTPS.</p>
+        </li>
+      </ol>
+
+      <h2 class="detail-h2">Ce que j'en retiens</h2>
+      <ul class="takeaways">
+        <li>Un pare-feu bien réglé bloque tout par défaut : on autorise seulement ce qui est nécessaire.</li>
+        <li>Sans déchiffrement, le pare-feu voit seulement le nom du site, pas la page demandée ni son contenu.</li>
+        <li>L'inspection SSL fonctionne comme une attaque Man-in-the-Middle, mais maîtrisée : c'est pour ça que les postes doivent faire confiance au certificat du pare-feu.</li>
+        <li>Certains sites, comme les banques, doivent rester exclus du déchiffrement pour respecter la vie privée.</li>
+      </ul>
+
+      <a class="back back-bottom" href="projets.html">← Retour aux projets</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
+    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

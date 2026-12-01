@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="nav" id="top">
@@ -42,15 +42,21 @@
       </div>
       <dl class="stack stack-first">
         <dt>Réseau</dt>
-        <dd><span class="chip">Adressage IP</span><span class="chip">VLAN</span><span class="chip">Switchs</span><span class="chip">Routeurs</span><span class="chip">DNS</span><span class="chip">Diagnostic (ping)</span></dd>
+        <dd><span class="chip">Adressage IP</span><span class="chip">VLAN</span><span class="chip">Switchs</span><span class="chip">Routeurs</span><span class="chip">NAT</span><span class="chip">Routage par politique</span><span class="chip">DNS</span><span class="chip">Diagnostic réseau (ping, tracert, ipconfig, nslookup)</span></dd>
         <dt>Systèmes</dt>
-        <dd><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">Linux</span><span class="chip">Postes Windows</span></dd>
+        <dd><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">GPO</span><span class="chip">AGDLP · NTFS</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">Linux</span><span class="chip">netstat · nmtui</span><span class="chip">Postes Windows</span></dd>
         <dt>Sécurité</dt>
-        <dd><span class="chip">Pare-feu Stormshield</span><span class="chip">Reverse proxy Nginx</span></dd>
+        <dd><span class="chip">Pare-feu Stormshield</span><span class="chip">IPS</span><span class="chip">Inspection SSL</span><span class="chip">Filtrage d'URL</span><span class="chip">Reverse proxy Nginx</span><span class="chip">Nessus</span><span class="chip">Wireshark</span><span class="chip">Kali Linux</span><span class="chip">Certificats SSL/TLS</span><span class="chip">Apache HTTPS</span><span class="chip">Chiffrement PSK</span></dd>
+        <dt>Virtualisation</dt>
+        <dd><span class="chip">Proxmox VE</span><span class="chip">RAID 10</span><span class="chip">Modèles de VM</span><span class="chip">Tailscale</span></dd>
+        <dt>Services</dt>
+        <dd><span class="chip">Pi-hole</span><span class="chip">Nextcloud</span><span class="chip">VPN Netbird</span></dd>
         <dt>Conteneurs</dt>
         <dd><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Volumes</span><span class="chip">Réseaux de conteneurs</span></dd>
         <dt>Supervision</dt>
-        <dd><span class="chip">Zabbix</span></dd>
+        <dd><span class="chip">Zabbix</span><span class="chip">Alertes mail</span></dd>
+        <dt>Découvert en stage</dt>
+        <dd><span class="chip">Kubernetes</span><span class="chip">GitLab</span><span class="chip">Jenkins</span><span class="chip">ServiceNow</span><span class="chip">VMware</span><span class="chip">Nutanix</span></dd>
       </dl>
 
       <div class="blocs">
@@ -59,6 +65,7 @@
           <h3>Support et mise à disposition de services informatiques</h3>
           <ul>
             <li>Installer et configurer des postes Windows</li>
+            <li>Gérer les droits sur les partages avec le modèle AGDLP</li>
             <li>Répondre aux incidents et aux demandes d'assistance</li>
             <li>Travailler en mode projet</li>
             <li>Mettre à disposition un service informatique</li>
@@ -70,9 +77,13 @@
           <ul>
             <li>Configurer switchs, routeurs et VLAN</li>
             <li>Administrer Windows Server : Active Directory, DNS, DHCP</li>
+            <li>Organiser l'annuaire en unités d'organisation et déployer des GPO</li>
+            <li>Monter un hyperviseur Proxmox VE</li>
+            <li>Configurer le NAT et le routage d'un pare-feu</li>
             <li>Gérer des services Linux</li>
             <li>Déployer des services conteneurisés avec Docker</li>
-            <li>Superviser l'infrastructure avec Zabbix</li>
+            <li>Superviser des serveurs avec Zabbix et recevoir des alertes</li>
+            <li>Mettre en place un VPN avec Netbird</li>
           </ul>
         </article>
         <article class="bloc">
@@ -81,7 +92,13 @@
           <ul>
             <li>Filtrer les flux avec un pare-feu Stormshield</li>
             <li>Protéger les services web derrière un reverse proxy Nginx</li>
-            <li>Garantir la disponibilité des services</li>
+            <li>Repérer les failles avec un scan Nessus</li>
+            <li>Isoler des serveurs dans une DMZ derrière un pare-feu Stormshield</li>
+            <li>Filtrer les flux et régler la prévention d'intrusion (IPS) d'un pare-feu</li>
+            <li>Déchiffrer et filtrer le trafic HTTPS avec un pare-feu Stormshield</li>
+            <li>Analyser une attaque Man-in-the-Middle avec Wireshark et s'en protéger</li>
+            <li>Chiffrer les échanges de supervision avec une clé PSK</li>
+            <li>Comprendre le rôle des certificats SSL/TLS</li>
           </ul>
         </article>
       </div>

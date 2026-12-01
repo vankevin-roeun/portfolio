@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="nav" id="top">
@@ -42,34 +42,79 @@
       <div class="projects">
         <article class="project">
           <span class="kind">Stage · Atos/Eviden</span>
-          <div><h3>Mise en place d'un reverse proxy Nginx</h3></div>
+          <div><h3>Supervision de 3 machines virtuelles avec Zabbix</h3></div>
           <div>
-            <p>Configuration de Nginx en reverse proxy pour publier et protéger des services web internes derrière un point d'entrée unique.</p>
-            <div class="tags"><span class="chip">Nginx</span><span class="chip">Linux</span><span class="chip">HTTP</span></div>
+            <p>Supervision d'un serveur web, d'un serveur de base de données et d'un poste admin. Échanges entre les agents et le serveur Zabbix chiffrés avec une clé partagée (PSK), et alertes envoyées par mail en cas de problème.</p>
+            <div class="tags"><span class="chip">Zabbix</span><span class="chip">PSK</span><span class="chip">Alertes mail</span><span class="chip">Linux</span></div>
           </div>
         </article>
         <article class="project">
           <span class="kind">Stage · Atos/Eviden</span>
-          <div><h3>Déploiement de services avec Docker Compose</h3></div>
+          <div><h3>Scan de vulnérabilités avec Nessus</h3></div>
           <div>
-            <p>Déploiement de services conteneurisés, avec gestion des volumes pour conserver les données et des réseaux pour isoler les conteneurs.</p>
-            <div class="tags"><span class="chip">Docker</span><span class="chip">Docker Compose</span></div>
+            <p>Scan du réseau avec Nessus pour repérer les failles sur les machines, puis lecture des CVE trouvées pour savoir lesquelles corriger en premier.</p>
+            <div class="tags"><span class="chip">Nessus</span><span class="chip">CVE</span><span class="chip">Sécurité</span></div>
           </div>
         </article>
         <article class="project">
           <span class="kind">Stage · Atos/Eviden</span>
-          <div><h3>Supervision de l'infrastructure avec Zabbix</h3></div>
+          <div><h3>Pi-hole, Nextcloud et VPN Netbird</h3></div>
           <div>
-            <p>Mise en place de la supervision des serveurs et des services pour suivre leur disponibilité et être alerté en cas de panne.</p>
-            <div class="tags"><span class="chip">Zabbix</span><span class="chip">Supervision</span></div>
+            <p>Installation de Pi-hole pour filtrer les publicités et les sites malveillants au niveau DNS, de Nextcloud pour partager des fichiers, et de Netbird pour accéder aux machines à distance par VPN.</p>
+            <div class="tags"><span class="chip">Pi-hole</span><span class="chip">Nextcloud</span><span class="chip">Netbird</span><span class="chip">DNS</span></div>
+          </div>
+        </article>
+        <article class="project">
+          <span class="kind">Stage · Atos/Eviden</span>
+          <div><h3>Services Docker derrière un reverse proxy Nginx</h3></div>
+          <div>
+            <p>Déploiement de services avec Docker Compose (volumes pour garder les données, réseaux pour isoler les conteneurs) et publication derrière un reverse proxy Nginx.</p>
+            <div class="tags"><span class="chip">Docker Compose</span><span class="chip">Nginx</span><span class="chip">Linux</span></div>
           </div>
         </article>
         <article class="project">
           <span class="kind">TP · BTS SIO</span>
-          <div><h3>Domaine Active Directory avec DNS et DHCP</h3></div>
+          <div><h3><a class="proj-link" href="projet-proxmox.html">Infrastructure de virtualisation Proxmox VE</a> <span class="status wip">En cours</span></h3></div>
           <div>
-            <p>Installation de Windows Server, création du domaine, des utilisateurs et des groupes, et mise en place des services DNS et DHCP.</p>
-            <div class="tags"><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">DHCP</span></div>
+            <p>Préparation d'un serveur Dell PowerEdge pour héberger les machines des étudiants SLAM : maquette virtuelle, RAID 10, DMZ derrière un pare-feu Stormshield, connexion à l'Active Directory et accès à distance.</p>
+            <div class="tags"><span class="chip">Proxmox VE</span><span class="chip">RAID 10</span><span class="chip">Stormshield</span><span class="chip">DMZ</span><span class="chip">Tailscale</span></div>
+            <a class="more" href="projet-proxmox.html">Voir le détail →</a>
+          </div>
+        </article>
+        <article class="project">
+          <span class="kind">TP · BTS SIO</span>
+          <div><h3><a class="proj-link" href="projet-active-directory.html">Active Directory, partages et droits</a></h3></div>
+          <div>
+            <p>Domaine d'une entreprise fictive : comptes et profils itinérants, droits sur les dossiers partagés selon le modèle AGDLP et lecteur réseau monté par script de connexion. Validé à 46/46.</p>
+            <div class="tags"><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">AGDLP</span><span class="chip">NTFS</span></div>
+            <a class="more" href="projet-active-directory.html">Voir le détail →</a>
+          </div>
+        </article>
+        <article class="project">
+          <span class="kind">TP · BTS SIO</span>
+          <div><h3><a class="proj-link" href="projet-gpo.html">Stratégies de groupe et unités d'organisation</a></h3></div>
+          <div>
+            <p>Organisation de l'annuaire en unités d'organisation, puis GPO pour sécuriser les postes (clés USB, panneau de configuration), les configurer (extinction à 19 h, BGInfo) et imposer l'environnement coworking.</p>
+            <div class="tags"><span class="chip">GPO</span><span class="chip">OU</span><span class="chip">Windows Server</span><span class="chip">Microsoft Edge</span></div>
+            <a class="more" href="projet-gpo.html">Voir le détail →</a>
+          </div>
+        </article>
+        <article class="project">
+          <span class="kind">TP · BTS SIO</span>
+          <div><h3><a class="proj-link" href="projet-stormshield.html">Pare-feu Stormshield SNS</a></h3></div>
+          <div>
+            <p>Six labs sur le pare-feu d'une agence : mise en service, filtrage, NAT, routage avec redondance des accès Internet, prévention d'intrusion (IPS), puis inspection du HTTPS et filtrage d'URL.</p>
+            <div class="tags"><span class="chip">Stormshield SNS</span><span class="chip">NAT</span><span class="chip">IPS</span><span class="chip">Inspection SSL</span><span class="chip">Filtrage d'URL</span></div>
+            <a class="more" href="projet-stormshield.html">Voir le détail →</a>
+          </div>
+        </article>
+        <article class="project">
+          <span class="kind">TP · BTS SIO</span>
+          <div><h3><a class="proj-link" href="projet-mitm-https.html">Attaque Man-in-the-Middle et passage en HTTPS</a></h3></div>
+          <div>
+            <p>Interception d'un mot de passe envoyé en HTTP grâce à un ARP spoofing depuis Kali Linux, puis activation du HTTPS sur le serveur Apache pour voir ce que le chiffrement protège, et ce qu'il ne protège pas.</p>
+            <div class="tags"><span class="chip">Kali Linux</span><span class="chip">Wireshark</span><span class="chip">ARP spoofing</span><span class="chip">Apache</span><span class="chip">TLS</span></div>
+            <a class="more" href="projet-mitm-https.html">Voir le détail →</a>
           </div>
         </article>
         <article class="project">
@@ -78,14 +123,6 @@
           <div>
             <p>Plan d'adressage IP, configuration des switchs et des routeurs, création des VLAN et tests de connectivité.</p>
             <div class="tags"><span class="chip">VLAN</span><span class="chip">Switchs</span><span class="chip">Routage</span></div>
-          </div>
-        </article>
-        <article class="project">
-          <span class="kind">TP · BTS SIO</span>
-          <div><h3>Filtrage avec un pare-feu Stormshield</h3></div>
-          <div>
-            <p>Configuration d'un pare-feu Stormshield et de règles de filtrage pour contrôler les flux entre les réseaux.</p>
-            <div class="tags"><span class="chip">Stormshield</span><span class="chip">Pare-feu</span></div>
           </div>
         </article>
       </div>

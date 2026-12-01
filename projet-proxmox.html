@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proxmox VE · Vankevin Roeun</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">Vankevin<span>.</span></a>
+    <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="formation.html">Formation</a></li>
+      <li><a href="projets.html" class="active" aria-current="page">Projets</a></li>
+      <li><a href="experiences.html">Expériences</a></li>
+      <li><a href="veille.html">Veille</a></li>
+      <li class="nav-mobile-only"><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn-outline-sm nav-cta" href="contact.html">Me contacter</a>
+  </div>
+</header>
+
+<main>
+  <section class="block first" id="projet-proxmox">
+    <div class="wrap detail">
+      <a class="back" href="projets.html">← Tous les projets</a>
+      <div class="eyebrow">TP · BTS SIO · Virtualisation</div>
+      <h1 class="detail-title">Infrastructure de <em>virtualisation</em> Proxmox VE</h1>
+      <p class="detail-lead">Transformer un serveur Dell PowerEdge en plateforme d'hébergement pour les étudiants SLAM : des machines prêtes à cloner, isolées dans une DMZ, accessibles à distance. Tout est d'abord validé sur une maquette virtuelle avant le passage sur le vrai serveur. <span class="status wip">En cours</span></p>
+      <div class="tags"><span class="chip">Proxmox VE</span><span class="chip">RAID 10</span><span class="chip">Stormshield</span><span class="chip">DMZ</span><span class="chip">Active Directory</span><span class="chip">Tailscale</span></div>
+
+      <h2 class="detail-h2">Mes choix techniques</h2>
+      <div class="table-wrap">
+        <table class="machines">
+          <thead><tr><th>Sujet</th><th>Choix</th><th>Pourquoi</th></tr></thead>
+          <tbody>
+            <tr><td>RAID</td><td>RAID matériel sur la carte Dell PERC H710P</td><td>Sa mémoire cache tient la charge quand beaucoup de VM démarrent en même temps. Le RAID logiciel ZFS consommerait trop de RAM et de CPU sur 96 Go, et il faudrait reflasher la carte.</td></tr>
+            <tr><td>Niveau de RAID</td><td>RAID 10 (4 disques minimum)</td><td>Rapide en écriture et sécurisé par le miroir, contrairement au RAID 5 ralenti par le calcul de parité. Important pour les bases de données des SLAM.</td></tr>
+            <tr><td>Stockage</td><td><code>local</code> et <code>local-lvm</code></td><td><code>local</code> pour les ISO, les modèles et les sauvegardes, <code>local-lvm</code> pour les disques des VM, plus rapide et avec des snapshots.</td></tr>
+            <tr><td>Connexion</td><td>Royaumes PAM, PVE et Active Directory</td><td>Les étudiants se connectent avec leur compte du lycée et ne voient que leurs machines. Le compte <code>root@pam</code> reste en secours.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="detail-h2">Architecture réseau</h2>
+      <div class="diagram-wrap">
+<pre class="diagram">      [ Réseau du lycée / Internet ]
+                    │
+                 (WAN)
+           ┌────────┴────────┐
+           │   Stormshield   │
+           └───┬─────────┬───┘
+               │         │
+            (DMZ)    (LAN admin)
+               │         │
+       [ VM des SLAM ] [ Proxmox :8006 ]</pre>
+      </div>
+      <p class="detail-note">L'interface d'administration de Proxmox n'est jamais placée dans la DMZ. Depuis l'extérieur, on y accède en passant par Tailscale.</p>
+
+      <h2 class="detail-h2">La démarche</h2>
+      <ol class="steps">
+        <li>
+          <h3>Monter la maquette virtuelle</h3>
+          <p>Proxmox VE installé dans une VM sur le cluster de l'école (virtualisation imbriquée). Le processeur est réglé sur le type <code>host</code> pour transmettre les instructions de virtualisation, avec un contrôleur <code>VirtIO SCSI single</code> et l'agent QEMU activé.</p>
+        </li>
+        <li>
+          <h3>Préparer des modèles clonables</h3>
+          <p>Import des ISO, création d'une VM Debian 12 avec Apache, Git et Docker, puis conversion en modèle : un étudiant peut la cloner en quelques secondes.</p>
+        </li>
+        <li>
+          <h3>Isoler les VM dans une DMZ</h3>
+          <p>Création d'un pont virtuel <code>vmbr1</code> sans carte physique pour la DMZ. Le pare-feu Stormshield redirige les ports 80 et 443 vers les serveurs web et bloque toute connexion de la DMZ vers le réseau d'administration.</p>
+        </li>
+        <li>
+          <h3>Relier Proxmox à l'Active Directory</h3>
+          <p>Ajout d'un royaume Active Directory : chaque étudiant se connecte avec son identifiant habituel et n'a accès qu'à son groupe de machines (pool).</p>
+        </li>
+        <li>
+          <h3>Donner un accès à distance sécurisé</h3>
+          <p>Installation de Tailscale sur Proxmox pour accéder à l'interface en HTTPS depuis l'extérieur, sans ouvrir de port sur le pare-feu du lycée.</p>
+        </li>
+      </ol>
+
+      <a class="back back-bottom" href="projets.html">← Retour aux projets</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Vankevin Roeun — Portfolio BTS SIO SISR</span>
+    <span class="mono">Lycée Louis Armand · Nogent-sur-Marne</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
